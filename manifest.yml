@@ -6,7 +6,7 @@ modules:
         function: tether-resolver
       viewportSize: medium
       title: Tether Sign-Off Seal
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      icon: resource:main-ui;tether-icon.svg
 
   jira:projectPage:
     - key: tether-project-page
@@ -14,7 +14,7 @@ modules:
       resolver:
         function: tether-resolver
       title: Tether Readiness
-      icon: https://developer.atlassian.com/platform/forge/images/icons/project-page-icon.svg
+      icon: resource:main-ui;tether-icon.svg
 
   confluence:contentBylineItem:
     - key: tether-confluence-byline
@@ -22,7 +22,7 @@ modules:
       resolver:
         function: tether-resolver
       title: Tether Bound Approvals
-      icon: https://developer.atlassian.com/platform/forge/images/icons/byline-icon.svg
+      icon: resource:main-ui;tether-icon.svg
 
   trigger:
     - key: tether-confluence-updated-trigger
