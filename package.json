@@ -1,0 +1,22 @@
+{
+  "name": "tether",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "build:ui": "npm run build --prefix static",
+    "lint": "forge lint",
+    "deploy": "forge deploy"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/kvs": "^1.0.2",
+    "@forge/resolver": "^1.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

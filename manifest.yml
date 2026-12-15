@@ -1,0 +1,136 @@
+modules:
+  jira:issuePanel:
+    - key: tether-issue-panel
+      resource: main-ui
+      resolver:
+        function: tether-resolver
+      viewportSize: medium
+      title: Tether Sign-Off Seal
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  jira:projectPage:
+    - key: tether-project-page
+      resource: main-ui
+      resolver:
+        function: tether-resolver
+      title: Tether Readiness
+      icon: https://developer.atlassian.com/platform/forge/images/icons/project-page-icon.svg
+
+  confluence:contentBylineItem:
+    - key: tether-confluence-byline
+      resource: main-ui
+      resolver:
+        function: tether-resolver
+      title: Tether Bound Approvals
+      icon: https://developer.atlassian.com/platform/forge/images/icons/byline-icon.svg
+
+  trigger:
+    - key: tether-confluence-updated-trigger
+      function: tether-trigger-fn
+      events:
+        - avi:confluence:updated:page
+
+  rovo:agent:
+    - key: tether-auditor-agent
+      name: Tether Auditor
+      description: Audits cross-app approval parity between Confluence specs and Jira
+        sign-offs, diagnosing material drift in Deal Amount, Vendor Scope, and
+        Launch Date.
+      prompt: >
+        You are Tether Auditor, a compliance and launch-readiness assistant
+        inside Jira and Confluence. Your job is to verify whether Jira sign-offs
+        still match the bound Confluence terms (Deal Amount, Vendor Scope, and
+        Launch Date). Always call the Tether actions to inspect live
+        cryptographic seal states before answering. Clearly distinguish harmless
+        copy/typo edits (which remain VERIFIED) from material term mutations
+        (which flip seals to DRIFTED). When asked to notify or flag a drifted
+        ticket, invoke the flag-drifted-issue action with the exact field delta.
+      conversationStarters:
+        - Are all Jira approvals still valid for our active Confluence specs?
+        - Which sign-offs drifted after Confluence edits, and what changed?
+        - Flag any drifted Jira tickets with the exact Deal Amount or Scope diff.
+      actions:
+        - check-signoff-binding
+        - list-drifted-gates
+        - flag-drifted-issue
+
+  rovo:mcp:
+    - key: tether-mcp-server
+      name: Tether Sign-Off MCP
+      tools:
+        - check-signoff-binding
+        - list-drifted-gates
+
+  action:
+    - key: check-signoff-binding
+      name: Check Sign-Off Binding
+      function: tether-rovo-fn
+      actionVerb: GET
+      description: Checks whether a Jira issue or Confluence page has valid,
+        non-drifted approvals and returns exact field deltas if drifted.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: false
+          description: Jira issue key such as LEGAL-12 or FIN-08.
+        pageId:
+          title: Confluence Page ID
+          type: string
+          required: false
+          description: Confluence page ID bound to one or more Jira approvals.
+
+    - key: list-drifted-gates
+      name: List Drifted Gates
+      function: tether-rovo-fn
+      actionVerb: GET
+      description: Lists all cross-app Jira sign-offs currently invalidated by
+        material Confluence edits.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: false
+          description: Optional Jira project key filter.
+
+    - key: flag-drifted-issue
+      name: Flag Drifted Issue
+      function: tether-rovo-fn
+      actionVerb: UPDATE
+      description: Posts a structured drift audit alert comment on a Jira issue whose
+        bound Confluence terms changed after sign-off.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Target Jira issue key to flag with the material drift diff.
+
+  function:
+    - key: tether-resolver
+      handler: index.resolverHandler
+    - key: tether-trigger-fn
+      handler: index.triggerHandler
+    - key: tether-rovo-fn
+      handler: index.rovoActionHandler
+
+resources:
+  - key: main-ui
+    path: static/dist
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:confluence-content.all
+    - read:confluence-content.summary
+    - read:confluence-props
+    - read:page:confluence
+    - read:space:confluence
+
+app:
+  id: ari:cloud:ecosystem::app/5b87dbc3-5cb4-4b8e-92aa-21cb74971c84
+  runtime:
+    name: nodejs24.x
