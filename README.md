@@ -1,360 +1,203 @@
-# Tether
+# Tether — Cryptographic Cross-Product Sign-Off Governance for Confluence, Jira & Rovo
 
-[![Forge Runtime](https://img.shields.io/badge/Forge_Runtime-nodejs24.x-2ea44f?logo=github&logoColor=white)](https://github.com/harishwaranvijayakumar-code/tether)
-[![Node.js CI/CD](https://github.com/harishwaranvijayakumar-code/tether/actions/workflows/ci.yml/badge.svg)](https://github.com/harishwaranvijayakumar-code/tether/actions/workflows/ci.yml)
-[![Security](https://img.shields.io/badge/security-zero_egress-7b42bc?logo=snyk&logoColor=white)](https://github.com/harishwaranvijayakumar-code/tether#privacy-policy)
-[![Term Sealing](https://img.shields.io/badge/crypto-SHA--256-4c1)](https://github.com/harishwaranvijayakumar-code/tether)
-[![Runs on Atlassian](https://img.shields.io/badge/Runs_on_Atlassian-eligible-0052CC?logo=atlassian&logoColor=white)](https://github.com/harishwaranvijayakumar-code/tether)
+[![Codegeist 2026](https://img.shields.io/badge/Codegeist_2026-Atlassian_Forge-0052CC?style=for-the-badge&logo=atlassian&logoColor=white)](https://github.com/harishwaranvijayakumar-code/tether)
+[![Runs on Atlassian](https://img.shields.io/badge/Runs_on_Atlassian-Eligible_(Zero_Egress)-2ea44f?style=for-the-badge&logo=atlassian&logoColor=white)](https://github.com/harishwaranvijayakumar-code/tether#security--zero-egress-architecture)
+[![Forge Runtime](https://img.shields.io/badge/Forge_Runtime-nodejs24.x-2ea44f?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://github.com/harishwaranvijayakumar-code/tether)
+[![Forge Lint](https://img.shields.io/badge/Forge_Lint-Passing-2ea44f?style=for-the-badge&logo=atlassian&logoColor=white)](https://github.com/harishwaranvijayakumar-code/tether)
+![Frontend](https://img.shields.io/badge/Frontend-React_%2B_Vite_Custom_UI-fe7d37)
+![Backend](https://img.shields.io/badge/Backend-%40forge%2Fkvs_%2B_node%3Acrypto-333333)
+![AI & MCP](https://img.shields.io/badge/Rovo-Agent_%2B_MCP_Server-0052CC)
+![Top Language](https://img.shields.io/github/languages/top/harishwaranvijayakumar-code/tether?color=007ec6)
+![Code Size](https://img.shields.io/github/languages/code-size/harishwaranvijayakumar-code/tether?label=code%20size&color=2ea44f)
 
-[![Forge Lint](https://img.shields.io/badge/forge_lint-passing-2ea44f?logo=atlassian&logoColor=white)](https://github.com/harishwaranvijayakumar-code/tether)
-[![External Egress](https://img.shields.io/badge/external_egress-0-2ea44f)](https://github.com/harishwaranvijayakumar-code/tether#privacy-policy)
-[![Forge Modules](https://img.shields.io/badge/forge_modules-4_active-2ea44f)](https://github.com/harishwaranvijayakumar-code/tether)
+**Build with context. Ship with confidence.** **Tether** establishes a cryptographic handshake between Confluence specifications and Jira departmental sign-offs—binding Legal, Finance, Security, and Engineering approvals to structured commercial terms via `SHA-256` parity seals, ignoring non-material prose edits to eliminate alert fatigue, automatically invalidating drifted approvals upon material mutations, and auditing launch readiness through **Atlassian Rovo** and **MCP**.
 
-![GitHub repo size](https://img.shields.io/github/repo-size/harishwaranvijayakumar-code/tether)
+---
 
-![Code size](https://img.shields.io/github/languages/code-size/harishwaranvijayakumar-code/tether?label=code%20size&color=2ea44f)
-![Top language](https://img.shields.io/github/languages/top/harishwaranvijayakumar-code/tether?color=007ec6)
-![Frontend](https://img.shields.io/badge/frontend-React_%2B_Vite-fe7d37)
-![Backend](https://img.shields.io/badge/backend-%40forge%2Fkvs_%2B_Rovo-333333)
+## Codegeist 2026 Submission Overview
 
-[![Codegeist 2026](https://img.shields.io/badge/Codegeist_2026-Atlassian_Forge-2ea44f)](https://github.com/harishwaranvijayakumar-code/tether)
+| Submission Dimension | Tether Implementation |
+| :--- | :--- |
+| **Hackathon Track** | **Apps for Business Teams** (Cross-Functional Legal, Finance, Security & Release Sign-Off Governance) |
+| **Bonus Track: Best Rovo Agent** | **`Tether Auditor` (`rovo:agent`)** equipped with three typed Forge actions (`check-signoff-binding`, `list-drifted-gates`, `flag-drifted-issue`) |
+| **Bonus Track: Best Atlassian MCP** | **`Tether Sign-Off MCP` (`rovo:mcp`)** exposing read-only cross-product sign-off parity tools over Atlassian MCP |
+| **Runs on Atlassian Eligibility** | **100% Native Forge (`nodejs24.x`)** — zero external network egress (`external.fetch` omitted), site-isolated `@forge/kvs` storage |
+| **Atlassian Extension Surfaces** | `jira:issuePanel` · `jira:projectPage` · `confluence:contentBylineItem` · `rovo:agent` · `rovo:mcp` · `avi:confluence:updated:page` |
+| **Source & Installation** | [GitHub Repository](https://github.com/harishwaranvijayakumar-code/tether) · Distribution link available via Atlassian Developer Console (Confluence & Jira) |
 
-Cryptographic cross-product sign-off governance and drift detection between Confluence specifications and Jira approvals. Bind Jira release sign-offs to structured Confluence commercial terms, eliminate alert fatigue from non-material prose edits, automatically invalidate drifted approvals upon material term mutations, and audit launch readiness using Atlassian Rovo. Built 100% natively on Atlassian Forge with Custom UI, @forge/kvs, node:crypto, and Rovo Agents.
+---
 
-Hackathon Submission
+## 1. Problem Statement: Silent Approval Drift vs. Webhook Alert Fatigue
 
-This project was engineered and submitted for Codegeist 2026 on Devpost.
+Enterprise product launches, vendor procurements, and compliance sign-offs depend on a fragile cross-product boundary:
 
-Public Source Repository: https://github.com/harishwaranvijayakumar-code/tether
+1. **Specifications Live in Confluence:** Commercial terms (**Deal Amount**, **Vendor Scope**, **Launch Date**) are authored and updated collaboratively in Confluence pages.
+2. **Approvals Live in Jira:** Formal department sign-offs (Legal, Finance, Security, Engineering) are recorded in Jira issues.
 
-Public Installation Link: Available via Atlassian Developer Console Distribution (For Confluence, Jira)
+Once a Jira reviewer signs off, the underlying Confluence specification remains mutable. A post-approval change to contract value, data-residency scope, or target launch date silently invalidates the basis of the Jira approval—while the Jira ticket still displays **"Approved"** with no automated alert, audit trail, or release gate block. Conversely, naive page-update watchers that fire alerts on every punctuation, whitespace, or typo fix create severe alert fatigue, training teams to ignore compliance notifications altogether.
 
-About the Project
+---
 
-Inspiration
+## 2. How Tether Works: Cryptographic Term Sealing
 
-Enterprise software releases, vendor procurements, and compliance reviews rely on a fragile handshake between two Atlassian products: commercial specifications live in Confluence, while formal departmental approvals (Legal, Finance, Security, Engineering) are recorded in Jira.
+Tether resolves cross-product approval drift through four deterministic guarantees:
 
-In practice, once a Jira reviewer approves an issue, the underlying Confluence specification remains editable. A last-minute change to a contract value, data residency scope, or target launch date silently invalidates the basis of the Jira approval—yet the Jira issue remains marked "Approved" with no automated alert, audit trail, or release gate block. Conversely, naive webhook watchers that trigger alerts on every punctuation or formatting fix create severe alert fatigue, causing teams to ignore compliance notifications altogether.
+1. **Canonical Term Extraction & Normalization:** Parses structured specification tables and key-value rows directly from Confluence Storage Format XHTML (`/wiki/api/v2/pages/{id}?body-format=storage`), normalizing key names, whitespace, currency formatting, and casing before sorting keys lexicographically.
+2. **Deterministic `SHA-256` Sign-Off Sealing:** Computes a canonical digest via Node.js native `node:crypto` (`createHash('sha256')`) at the moment of Jira sign-off and persists the immutable baseline seal and captured term snapshot in Forge Key-Value Storage (`@forge/kvs`).
+3. **Zero-Alert-Fatigue Typo Immunity:** Subscribes to `avi:confluence:updated:page`. Non-material prose edits, typo fixes, and formatting adjustments produce an identical canonical `SHA-256` digest—preserving **`VERIFIED`** parity with zero notification noise.
+4. **Instant Material Drift Invalidation:** When **Deal Amount**, **Vendor Scope**, or **Launch Date** changes after sign-off, the live digest diverges from the sealed digest—immediately flipping the seal to **`DRIFTED`**, computing exact before/after field deltas, updating the Confluence page byline, blocking the Jira project release gate, and posting an automated `[Tether Sign-Off Alert]` audit comment to the Jira issue.
 
-Tether solves cross-product approval drift by establishing a deterministic cryptographic binding between structured Confluence terms and Jira sign-off seals:
+---
 
-Deterministic Term Extraction: Extracts and normalizes structured governance attributes (Deal Amount, Vendor Scope, and Launch Date) directly from Confluence storage format tables and key-value structures.
+## 3. Cross-Product Atlassian Cloud Surfaces
 
-Cryptographic SHA-256 Sealing: Computes a canonical SHA-256 term digest at the moment of Jira sign-off and persists the immutable baseline seal in Forge Key-Value Storage (@forge/kvs).
+Tether delivers native, bi-directional context across four Atlassian Cloud extension points from a unified React + Vite Custom UI bundle (`main-ui`):
 
-Zero-Alert-Fatigue Typo Immunity: Re-evaluates Confluence page updates (avi:confluence:updated:page) by recomputing the canonical term hash. Non-material prose edits, typo fixes, and formatting adjustments produce an identical hash, preserving VERIFIED parity without generating noise.
+| Extension Module | Surface Name | Target Persona | Key Capabilities |
+| :--- | :--- | :--- | :--- |
+| **`jira:issuePanel`** | **Tether Sign-Off Seal** | Issue Reviewers & Approvers | Displays `UNBOUND` / `VERIFIED` / `DRIFTED` status, linked Confluence spec, truncated signed vs. live `SHA-256` digests, captured term snapshot, exact field-level drift deltas, and **Bind & Seal** / **Re-Verify** actions. |
+| **`jira:projectPage`** | **Tether Readiness** | Release & Program Leads | Executive launch gate (`READY FOR LAUNCH` vs. `BLOCKED — APPROVAL DRIFT`), aggregate KPIs (bound seals, verified parity, drifted seals, ignored typo edits), department sign-off ledger, and one-click **Load Enterprise Launch Demo** seeder. |
+| **`confluence:contentBylineItem`** | **Tether Bound Approvals** | Specification Authors | Surfaces every Jira approval bound to the active Confluence page directly beneath the page title with real-time parity badges and hash comparisons so editors see downstream approval impact before/after editing. |
+| **`rovo:agent` & `rovo:mcp`** | **Tether Auditor & MCP** | Release Managers & AI Workflows | Conversational compliance auditing in Rovo Chat (`check-signoff-binding`, `list-drifted-gates`, `flag-drifted-issue`) plus read-only MCP tool exposure via `rovo:mcp`. |
 
-Instant Material Drift Invalidation: When Deal Amount, Vendor Scope, or Launch Date changes after sign-off, the live hash diverges from the sealed hash, immediately flipping the Jira seal to DRIFTED, computing exact field-level deltas, updating the Confluence page byline, blocking the project release gate, and posting an automated [Tether Sign-Off Alert] audit comment to the Jira issue.
+---
 
-Conversational Rovo Auditing: Exposes live seal states and drift deltas to Tether Auditor (rovo:agent) and Tether Sign-Off MCP (rovo:mcp), allowing release managers to inspect parity and flag drifted issues using natural language.
+## 4. Technical Architecture & Data Flow
 
-Core Governance Features
+Tether enforces a strict zero-egress, single-bundle Forge architecture with clean separation between Custom UI presentation, backend resolver/trigger/Rovo orchestration, and cryptographic governance logic:
 
-Cross-Product Cryptographic Binding: Bind any Jira issue (jira:issuePanel) to any Confluence specification page using its numeric Page ID.
-
-Canonical Term Hashing: Normalizes key names, whitespace, currency formatting, and casing before hashing via Node.js native node:crypto (createHash('sha256')).
-
-Automated Event-Driven Re-Verification: Subscribes to avi:confluence:updated:page via a Forge trigger module to automatically re-verify every Jira seal bound to the modified Confluence page in real time.
-
-Manual On-Demand Re-Verification: Allows reviewers and release leads to trigger synchronous parity checks directly from Jira at any time.
-
-Automated Jira Audit Trail Comments: Posts structured, human-readable [Tether Sign-Off Alert] comments via the Jira REST API (/rest/api/3/issue/{issueKey}/comment) detailing the signed hash, live hash, and exact before/after field mutations.
-
-Confluence Bi-Directional Visibility: Displays real-time approval parity directly beneath the Confluence page title via confluence:contentBylineItem so specification authors see which Jira sign-offs their edits impact.
-
-Release Readiness Gate Ledger: Aggregates all bound seals across a Jira project (jira:projectPage) into an executive launch readiness view (READY FOR LAUNCH vs. BLOCKED — APPROVAL DRIFT), complete with a one-click Load Enterprise Launch Demo sandbox seeder.
-
-Rovo AI Auditor & MCP Tools: Equips Tether Auditor with three typed Forge actions (check-signoff-binding, list-drifted-gates, and flag-drifted-issue) and exposes read-only tools via rovo:mcp.
-
-User Interface Surfaces
-
-Tether integrates natively across four Atlassian Cloud extension points using a unified React + Vite Custom UI bundle (main-ui):
-
-Tether Sign-Off Seal (jira:issuePanel):
-
-Embedded inside Jira issues for reviewers and approvers.
-
-Displays binding status (UNBOUND, VERIFIED, or DRIFTED), bound Confluence page title and link, truncated signed and live SHA-256 hashes, captured term snapshot, exact drift deltas, and actions to Bind & Seal Current Spec Terms or Re-Verify.
-
-Tether Readiness (jira:projectPage):
-
-Project-level governance dashboard inside Jira spaces.
-
-Summarizes total bound Jira approvals, verified parity count, invalidated drifted seals, and ignored non-material typo edits, alongside a full department sign-off ledger and demo data seeder.
-
-Tether Bound Approvals (confluence:contentBylineItem):
-
-Rendered directly in the Confluence page byline header.
-
-Lists every Jira issue sealed against the current specification along with its real-time parity badge and term hash comparison.
-
-Tether Auditor (rovo:agent & rovo:mcp):
-
-Conversational compliance assistant accessible from Rovo Chat across Jira and Confluence.
-
-Answers release-readiness queries, inspects individual Jira issues or Confluence pages, and posts structured drift alert comments upon request.
-
-Technical Implementation
-
-Architecture
-
-Tether follows a zero-egress, single-bundle Forge architecture with strict separation between frontend presentation, backend resolver/trigger orchestration, and cryptographic governance logic:
-
-Frontend: React + TypeScript + Vite (static/src/ compiled to static/dist/), served as Forge Custom UI (main-ui) with bundled vector branding (static/public/tether-icon.svg).
-
-Backend Runtime: Atlassian Forge Node.js 24.x (nodejs24.x) executing three function entry points in src/index.ts:
-
-tether-resolver: Handles Custom UI @forge/bridge invocations (bindSeal, reverifyIssue, getIssueSeal, getPageBindings, getProjectLedger, seedDemoLedger).
-
-tether-trigger-fn: Processes avi:confluence:updated:page events asynchronously to evaluate all seals linked to the updated page.
-
-tether-rovo-fn: Executes typed Rovo Agent and MCP actions (check-signoff-binding, list-drifted-gates, flag-drifted-issue).
-
-Persistence: Site-scoped Forge Key-Value Storage (@forge/kvs) storing seal records, reverse page-to-issue index lists, and project ledger indexes with zero external database dependencies.
-
-Cross-Product APIs: @forge/api (api.asApp()) communicating exclusively with first-party Jira Cloud REST v3 and Confluence Cloud REST v2 APIs.
-
-End-to-End Cryptographic Flow
-
+```mermaid
 flowchart TD
-    A["Confluence Specification<br/>(Deal Amount, Vendor Scope, Launch Date)"] -->|1. Read Spec Terms| B["Term Extractor & Normalizer<br/>(Canonical JSON Payload)"]
-    B -->|2. Compute Digest| C["node:crypto SHA-256 Digest<br/>(f7ac198ec3929c24...)"]
-    C -->|Persist Baseline Seal| D[("@forge/kvs Seal Storage<br/>seal:&lt;issueKey&gt; | page-index:&lt;pageId&gt;")]
+    Spec["Confluence Specification Page<br/>(Deal Amount · Vendor Scope · Launch Date)"] -->|"1. Fetch Storage XHTML (REST v2)"| Norm["Term Extractor & Canonicalizer<br/>(Sorted Key-Value JSON)"]
+    Norm -->|"2. Compute Digest"| Hash["node:crypto SHA-256 Seal<br/>(f7ac198ec3929c24...)"]
+    Hash -->|"Persist Immutable Baseline"| KVS[("@forge/kvs Site Storage<br/>seal:&lt;issueKey&gt; · page-index:&lt;pageId&gt;")]
 
-    A -->|3. Edit Page<br/>avi:confluence:updated:page| E["Forge Event Trigger<br/>(tether-trigger-fn)"]
-    E -->|4. Recompute Live Hash & Compare| D
+    Spec -->|"3. Page Edited (avi:confluence:updated:page)"| Trigger["Forge Event Trigger<br/>(tether-trigger-fn)"]
+    Trigger -->|"4. Recompute Live Digest & Compare"| KVS
 
-    D -->|Hash Match: Typo / Prose Edit| F["Status: VERIFIED<br/>- Parity Maintained<br/>- Zero Alert Noise"]
-    D -->|Hash Mismatch: Material Drift| G["Status: DRIFTED<br/>- Compute Field Deltas<br/>- Post Jira Audit Comment<br/>- Block Release Gate<br/>- Surface in Rovo Auditor"]
+    KVS -->|"Digest Match (Typo / Prose Edit)"| Verified["Status: VERIFIED<br/>Parity Maintained · Zero Alert Noise"]
+    KVS -->|"Digest Mismatch (Material Mutation)"| Drifted["Status: DRIFTED<br/>Field Deltas · Jira Audit Comment · Release Gate Blocked"]
+    Drifted --> Rovo["Tether Auditor (rovo:agent & rovo:mcp)<br/>Conversational Audit & Flagging"]
+```
 
+### Runtime Entry Points (`src/index.ts`)
+* **`tether-resolver`:** Handles `@forge/bridge` Custom UI invocations (`bindSeal`, `reverifyIssue`, `getIssueSeal`, `getPageBindings`, `getProjectLedger`, `seedDemoLedger`).
+* **`tether-trigger-fn`:** Processes `avi:confluence:updated:page` events asynchronously, resolving reverse page-to-issue indexes (`page-index:<pageId>`) to re-verify every Jira seal bound to the modified page.
+* **`tether-rovo-fn`:** Executes typed Rovo Agent and MCP actions (`check-signoff-binding`, `list-drifted-gates`, `flag-drifted-issue`).
 
-Forge Permissions & Scopes
+---
 
-Tether adheres to the principle of least privilege and declares no external network egress permissions in manifest.yml. Every scope is directly required for cross-product governance:
+## 5. 2-Minute Judge Evaluation Walkthrough
 
-storage:app:
+Judges can validate the complete end-to-end cross-product workflow in under two minutes:
 
-Purpose: Persist cryptographic sign-off seals, Confluence-to-Jira reverse lookup indexes, and project readiness ledgers inside site-isolated @forge/kvs.
+1. **Instant Executive Sandbox (`Tether Readiness`):**
+   * Open any Jira project and select **Tether Readiness** in the left navigation bar.
+   * Click **Load Enterprise Launch Demo** to populate realistic multi-department sign-offs across `VERIFIED` and `DRIFTED` states and observe the executive launch gate (`BLOCKED — APPROVAL DRIFT`).
+2. **Bind a Live Confluence Spec to a Jira Issue (`Tether Sign-Off Seal`):**
+   * Create a Confluence page with a 2-column table defining `Deal Amount: $80,000`, `Vendor Scope: US-only SOC2`, and `Launch Date: Dec 22, 2026`, then copy the numeric Page ID from its URL.
+   * Open a Jira issue, expand **Tether Sign-Off Seal**, paste the Page ID, and click **Bind & Seal Current Spec Terms**. Confirm **`VERIFIED PARITY`** in both Jira and the Confluence **Tether Bound Approvals** page byline.
+3. **Verify Typo Immunity vs. Material Drift Detection:**
+   * **Non-Material Edit:** Fix a typo or edit body prose on the Confluence page and publish. Tether re-hashes the canonical terms, confirms an identical `SHA-256` digest, and preserves **`VERIFIED`** status with zero alert noise.
+   * **Material Mutation:** Change `Deal Amount` from `$80,000` to `$165,000` and publish. Tether immediately flips the Jira seal to **`DRIFTED — RE-APPROVAL NEEDED`**, updates the Confluence byline warning, and posts a `[Tether Sign-Off Alert]` comment with exact before/after field diffs on the Jira ticket.
+4. **Audit via Rovo (`Tether Auditor`):**
+   * Open **Ask Rovo**, select **Tether Auditor**, and ask: *"Which sign-offs drifted after Confluence edits, and what changed?"* or *"Audit LAUNCH-1 and flag any drifted tickets with the exact Deal Amount diff."*
 
-read:jira-work:
+---
 
-Purpose: Fetch Jira issue summaries, project keys, and metadata when binding seals or assembling the project release ledger.
+## 6. Security, Least-Privilege Scopes & Privacy Policy
 
-write:jira-work:
+### Least-Privilege `manifest.yml` Scopes
 
-Purpose: Post structured [Tether Sign-Off Alert] audit comments to Jira issues when material drift is detected automatically or via Rovo's flag-drifted-issue action.
+Tether declares zero external domains (`external.fetch` is absent from `manifest.yml`) and requests only the minimum scopes required for first-party Jira and Confluence governance:
 
-read:jira-user:
+| Forge Scope | Governance Purpose |
+| :--- | :--- |
+| `storage:app` | Persist cryptographic sign-off seals, Confluence-to-Jira reverse indexes, and project readiness ledgers inside site-isolated `@forge/kvs`. |
+| `read:jira-work` | Fetch Jira issue summaries, project keys, and metadata when binding seals or assembling the project release ledger. |
+| `write:jira-work` | Post structured `[Tether Sign-Off Alert]` audit comments via `/rest/api/3/issue/{issueKey}/comment` when drift is detected automatically or via Rovo. |
+| `read:jira-user` | Resolve authenticated reviewer account identifiers and display names when sealing approvals. |
+| `read:confluence-content.all`, `read:confluence-content.summary`, `read:confluence-props`, `read:page:confluence`, `read:space:confluence` | Fetch Confluence page titles, versions, and storage-format XHTML bodies via `/wiki/api/v2/pages/{id}?body-format=storage` to extract commercial terms during sealing, re-verification, and background page-update triggers. |
 
-Purpose: Resolve authenticated reviewer account identifiers and display names when sealing approvals.
+### Zero-Egress Privacy Policy (Effective December 2026)
+* **100% Runs on Atlassian Architecture:** All HTML parsing, canonicalization, `SHA-256` hashing, and state persistence execute strictly inside Atlassian's Forge runtime boundary. Tether makes zero outbound HTTP requests to third-party servers, external databases, or external AI endpoints.
+* **Tenant & Site Isolation:** All `@forge/kvs` keys (`seal:<issueKey>`, `page-index:<pageId>`) are partitioned per Atlassian Cloud site installation.
+* **Data Retention & Deletion:** Stored governance seals persist in site-scoped `@forge/kvs` only while Tether is installed; uninstalling the app removes access to app storage under Atlassian Forge data lifecycle policies.
+* **Operational Logging:** Forge runtime logs capture only operational execution metadata (invocation status, drift outcomes, error diagnostics) on Atlassian infrastructure and never transmit customer data externally.
 
-read:confluence-content.all, read:confluence-content.summary, read:confluence-props, read:page:confluence, read:space:confluence:
+---
 
-Purpose: Fetch Confluence page titles, versions, and storage-format XHTML bodies via Confluence REST API v2 (/wiki/api/v2/pages/{id}?body-format=storage) to extract structured commercial terms during initial sealing, manual re-verification, and background page-update triggers.
+## 7. Installation & Local Development
 
-Security & Zero-Egress Design
+### Prerequisites
+* **Node.js:** `v22.x` or `v24.x` (matching Forge runtime `nodejs24.x`)
+* **npm:** `v10+`
+* **Atlassian Forge CLI:** `npm install -g @forge/cli` authenticated via `forge login`
+* **Atlassian Cloud Site:** Jira Cloud + Confluence Cloud site (or a Rovo-enabled Enterprise developer site via `forge site provision`)
 
-100% Runs on Atlassian Architecture: Tether declares zero external domains (external.fetch is absent from manifest.yml). All computation, HTML table parsing, SHA-256 hashing, and state persistence occur strictly within Atlassian's Forge runtime boundary.
+### Production Build & Install
 
-Tenant & Site Data Isolation: All @forge/kvs keys are partitioned per Atlassian Cloud site installation, preventing cross-tenant data leakage.
-
-Immutable Baseline Snapshots: When a seal is created, both the canonical SHA-256 digest and the normalized term key-value map (Deal Amount, Vendor Scope, Launch Date) are persisted so reviewers and auditors can verify exact before-and-after mutations without relying on external logs.
-
-Deterministic Canonicalization: Before hashing, extracted terms are sorted lexicographically by normalized key and serialized deterministically, preventing false-positive drift alerts caused by HTML attribute reordering or whitespace changes in Confluence's editor.
-
-Logging & Privacy
-
-Privacy Policy
-
-Effective Date: December 2026
-
-Tether is built natively on Atlassian Forge and operates with zero external data egress.
-
-Data Processed & Stored:
-
-Tether reads Jira issue metadata (issue key, summary, project key) and Confluence page content (page ID, title, version, and structured specification terms such as Deal Amount, Vendor Scope, and Launch Date) strictly to compute SHA-256 parity seals and detect approval drift.
-
-All seal records, term hashes, and audit states are stored exclusively inside Atlassian-hosted Forge Key-Value Storage (@forge/kvs) scoped to your Atlassian Cloud site.
-
-Zero External Sharing:
-
-Tether makes no outbound HTTP requests to third-party servers, external databases, or external AI endpoints. All Rovo agent actions execute within Atlassian's trust boundary.
-
-Data Retention & Deletion:
-
-Stored governance seals remain in your site's @forge/kvs storage only while Tether is installed. Uninstalling the app from your Atlassian site removes access to app storage in accordance with Atlassian Forge data lifecycle policies.
-
-Application Logs:
-
-Forge runtime logs capture only operational execution metadata (function invocation status, drift evaluation outcomes, and error diagnostics) on Atlassian infrastructure and never transmit customer secrets externally.
-
-Getting Started
-
-Prerequisites
-
-Node.js: v22.x or v24.x (matching Forge runtime nodejs24.x)
-
-npm: v10 or higher
-
-Atlassian Forge CLI: Installed globally (npm install -g @forge/cli) and authenticated (forge login)
-
-Atlassian Cloud Site: A Jira Cloud and Confluence Cloud site (or a Rovo-enabled Enterprise demo site provisioned via forge site provision to test rovo:agent)
-
-Installation & Deployment
-
-Clone the repository:
-
-git clone https://github.com/harishwaranvijayakumar-code/tether.git
+```bash
+# 1. Clone the repository
+git clone [https://github.com/harishwaranvijayakumar-code/tether.git](https://github.com/harishwaranvijayakumar-code/tether.git)
 cd tether
 
-
-Install root and Custom UI dependencies:
-
+# 2. Install root and Custom UI dependencies
 npm install
 npm --prefix static install
 
-
-Register the app with your Atlassian developer account (if deploying your own instance):
-
+# 3. Register app (if deploying to your own Atlassian Developer Console)
 forge register
 
-
-Build the Custom UI bundle (static/dist/):
-
+# 4. Build the Custom UI bundle (static/dist/) and validate manifest/code
 npm run build:ui
+forge lint
 
-
-Deploy to production:
-
+# 5. Deploy to production
 forge deploy -e production
 
-
-Install onto both Jira and Confluence on your target site:
-
+# 6. Install onto Jira and Confluence (select Jira first, then Confluence)
 forge install -e production
 forge install -e production
+```
 
+### Local Tunnel Development
 
-(Select Jira on the first prompt and Confluence on the second prompt.)
-
-Local Development
-
-Deploy to the development environment:
-
+```bash
 npm run build:ui
 forge deploy -e development
-
-
-Install in development mode on Jira and Confluence:
-
 forge install -e development
-forge install -e development
-
-
-Start the local Forge tunnel for live debugging:
-
 forge tunnel
+```
 
+---
 
-Usage Guide
+## 8. Repository Structure
 
-1. Creating a Structured Confluence Specification
-
-Open Confluence and create or edit a specification page (for example, Q4 Vendor Governance Spec).
-
-Add a 2-column table or structured key-value rows defining the material terms you want governed:
-
-Deal Amount: $80,000
-
-Vendor Scope: US-only SOC2
-
-Launch Date: Dec 22, 2026
-
-Publish the page and copy its numeric Page ID from the browser URL (/wiki/spaces/<SPACE>/pages/<PAGE_ID>/...).
-
-2. Sealing a Jira Approval (Tether Sign-Off Seal)
-
-Open the corresponding approval ticket in Jira (for example, LAUNCH-1 or LEGAL-14).
-
-Open the Tether Sign-Off Seal issue panel.
-
-Paste the Confluence Page ID into the binding input and click Bind & Seal Current Spec Terms.
-
-Tether fetches the Confluence page, extracts the canonical terms, computes the SHA-256 digest, and displays VERIFIED PARITY alongside the sealed term snapshot.
-
-Open the bound Confluence page and click Tether Bound Approvals in the page byline under the title to confirm the bi-directional binding badge.
-
-3. Testing Non-Material Typo Immunity vs. Material Drift
-
-Non-Material Prose Edit (Parity Preserved):
-
-Edit descriptive paragraphs, headings, or typos on the Confluence page without altering Deal Amount, Vendor Scope, or Launch Date, then click Update.
-
-Tether's avi:confluence:updated:page trigger re-hashes the canonical terms, confirms an identical SHA-256 digest, and preserves VERIFIED PARITY with zero alert noise.
-
-Material Term Mutation (Automatic Drift Invalidation):
-
-Edit a governed term in Confluence (for example, changing Deal Amount from $80,000 to $165,000 or Vendor Scope from US-only SOC2 to EU PII & Global) and click Update.
-
-Tether immediately flips the Jira seal to DRIFTED — RE-APPROVAL NEEDED, highlights the exact field delta ($80,000 -> $165,000), updates the Confluence byline warning, and posts a structured [Tether Sign-Off Alert] comment on the Jira issue.
-
-4. Auditing Release Readiness (Tether Readiness & Tether Auditor)
-
-Project Release Ledger:
-
-Open your Jira project and navigate to Tether Readiness in the project navigation bar.
-
-Inspect the aggregate launch gate (READY FOR LAUNCH or BLOCKED — APPROVAL DRIFT), review all department seals, or click Load Enterprise Launch Demo to populate sample verified and drifted records for evaluation.
-
-Conversational Rovo Auditing:
-
-Click Ask Rovo in the top navigation bar and select Tether Auditor from the agent selector.
-
-Query the agent in natural language:
-
-"Are all Jira approvals still valid for our active Confluence specs?"
-
-"Which sign-offs drifted after Confluence edits, and what changed?"
-
-"Audit LAUNCH-1 and flag any drifted tickets with the exact Deal Amount diff."
-
-Project Structure
-
+```text
 tether/
-├── manifest.yml                    # Forge modules, triggers, Rovo agent, MCP tools, scopes, and resources
+├── manifest.yml                    # Forge modules, triggers, Rovo agent, MCP tools, scopes & resources
 ├── package.json                    # Root build scripts and Forge backend dependencies
 ├── tsconfig.json                   # TypeScript compiler configuration for Forge backend
-├── README.md                       # Project documentation, architecture, and privacy policy
+├── README.md                       # Codegeist 2026 documentation, architecture & privacy policy
 ├── src/
-│   ├── index.ts                    # Entry points for Custom UI resolver, Confluence trigger, and Rovo actions
-│   ├── governance/                 # Canonical term extraction, normalization, and SHA-256 hashing
-│   ├── services/                   # Cross-product Jira/Confluence API clients and drift evaluation logic
-│   └── storage/                    # @forge/kvs seal persistence and page/project index management
+│   ├── index.ts                    # Entry points for Custom UI resolver, Confluence trigger & Rovo actions
+│   ├── governance/                 # Canonical term extraction, normalization & SHA-256 hashing
+│   ├── services/                   # Cross-product Jira/Confluence REST clients & drift evaluation
+│   └── storage/                    # @forge/kvs seal persistence & page/project reverse indexes
 └── static/
     ├── package.json                # React + Vite frontend dependencies
     ├── vite.config.ts              # Custom UI Vite build configuration
     ├── public/
-    │   └── tether-icon.svg         # Bundled SVG module icon referenced via resource:main-ui;tether-icon.svg
+    │   └── tether-icon.svg         # Bundled SVG module icon (resource:main-ui;tether-icon.svg)
     └── src/
-        ├── App.tsx                 # Module context router (Issue Panel, Project Page, Confluence Byline)
-        └── components/             # UI views for Sign-Off Seal, Readiness Ledger, and Bound Approvals
+        ├── App.tsx                 # Module context router (Issue Panel, Project Page, Byline)
+        └── components/             # UI views for Sign-Off Seal, Readiness Ledger & Bound Approvals
+```
 
+---
 
-Contributing
+## Contributing & License
 
-Fork the repository (https://github.com/harishwaranvijayakumar-code/tether).
-
-Create a feature branch (git checkout -b feature/governance-enhancement).
-
-Build and validate changes locally (npm run build:ui and forge lint).
-
-Commit your changes (git commit -m "feat: add governance enhancement").
-
-Push to your branch (git push origin feature/governance-enhancement) and open a Pull Request.
-
-License & Support
-
-License: Distributed for open inspection and evaluation under the Codegeist 2026 submission guidelines.
-
-Support: For questions, bug reports, or evaluation assistance, open an issue in the GitHub repository.
+* **Contributing:** Fork the repository, create a feature branch (`git checkout -b feature/governance-enhancement`), verify with `npm run build:ui` and `forge lint`, and open a Pull Request.
+* **License:** Distributed for open inspection and evaluation under the **Codegeist 2026** submission guidelines.
